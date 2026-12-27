@@ -1,0 +1,68 @@
+{
+  "phase": "The second path RAG adds",
+  "summary": "Fresh text reaches the model at question time, not training time.",
+  "nodes": [
+    {
+      "id": "w",
+      "label": "Frozen Weights",
+      "kind": "store",
+      "col": 0,
+      "row": 0,
+      "sub": "still frozen"
+    },
+    {
+      "id": "llm",
+      "label": "The Model",
+      "kind": "model",
+      "col": 2,
+      "row": 0,
+      "sub": "unchanged"
+    },
+    {
+      "id": "q",
+      "label": "Your Question",
+      "kind": "input",
+      "col": 0,
+      "row": 1,
+      "sub": "asked today"
+    },
+    {
+      "id": "docs",
+      "label": "Fresh Documents",
+      "kind": "store",
+      "col": 1,
+      "row": 1,
+      "sub": "today's files"
+    },
+    {
+      "id": "ans",
+      "label": "Grounded Answer",
+      "kind": "output",
+      "col": 3,
+      "row": 1,
+      "sub": "cites its source"
+    }
+  ],
+  "edges": [
+    {
+      "from": "w",
+      "to": "llm",
+      "label": "language ability"
+    },
+    {
+      "from": "q",
+      "to": "docs",
+      "label": "retrieve"
+    },
+    {
+      "from": "docs",
+      "to": "llm",
+      "label": "context"
+    },
+    {
+      "from": "llm",
+      "to": "ans",
+      "label": "answer"
+    }
+  ]
+}

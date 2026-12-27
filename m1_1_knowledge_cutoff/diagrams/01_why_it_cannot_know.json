@@ -1,0 +1,55 @@
+{
+  "phase": "The one-way path",
+  "summary": "Nothing in this path runs again after training ends.",
+  "nodes": [
+    {
+      "id": "web",
+      "label": "Training Corpus",
+      "kind": "input",
+      "col": 0,
+      "row": 0,
+      "sub": "collected up to a date"
+    },
+    {
+      "id": "train",
+      "label": "Training Run",
+      "kind": "process",
+      "col": 1,
+      "row": 0,
+      "sub": "months, then it stops"
+    },
+    {
+      "id": "w",
+      "label": "Frozen Weights",
+      "kind": "store",
+      "col": 2,
+      "row": 0,
+      "sub": "never updated again"
+    },
+    {
+      "id": "infer",
+      "label": "Your Question",
+      "kind": "model",
+      "col": 3,
+      "row": 0,
+      "sub": "answered from weights only"
+    }
+  ],
+  "edges": [
+    {
+      "from": "web",
+      "to": "train",
+      "label": "text"
+    },
+    {
+      "from": "train",
+      "to": "w",
+      "label": "parameters"
+    },
+    {
+      "from": "w",
+      "to": "infer",
+      "label": "no new input"
+    }
+  ]
+}

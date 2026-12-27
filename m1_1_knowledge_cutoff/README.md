@@ -44,6 +44,21 @@ def empty(self) -> bool:
 That distinction — *wrong* versus *didn't answer* — is the difference between a
 measurement and a guess.
 
+## The diagrams from the video
+
+**Why it cannot know** — text is collected up to a date, a training run turns it
+into parameters, and the weights freeze. Note what is absent: no arrow goes back.
+
+![Why it cannot know](diagrams/01_why_it_cannot_know.png)
+
+**What RAG changes** — the weights stay frozen; language ability still comes from
+them. What is added is a second path, where your question also reaches documents
+written today, and those arrive inside the prompt as context.
+
+![What RAG changes](diagrams/02_what_rag_changes.png)
+
+The JSON beside each image is the spec it was rendered from.
+
 ## Source
 
 Ollama HTTP API: <https://github.com/ollama/ollama/blob/main/docs/api.md>
