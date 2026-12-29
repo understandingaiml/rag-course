@@ -30,6 +30,9 @@ Nothing here needs a paid API key. The whole course runs on your own hardware.
 | module | folder | what it does | needs |
 |---|---|---|---|
 | 1.1 — What is a knowledge cutoff? | [`m1_1_knowledge_cutoff/`](m1_1_knowledge_cutoff/) | measures how far behind your own model is | standard library only |
+| 1.2 — What is RAG? | [`m1_2_what_is_rag/`](m1_2_what_is_rag/) | same question with and without retrieval | `ollama`, `chromadb` |
+| 1.3 — Python and Ollama | [`m1_3_python_and_ollama/`](m1_3_python_and_ollama/) | one function that asks a local model | `ollama` |
+| 1.4 — Your first retrieval | [`m1_4_first_retrieval/`](m1_4_first_retrieval/) | embeds five notes and finds the nearest | `ollama`, `chromadb` |
 
 More modules land as the videos publish.
 
