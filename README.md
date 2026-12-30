@@ -33,6 +33,8 @@ Nothing here needs a paid API key. The whole course runs on your own hardware.
 | 1.2 — What is RAG? | [`m1_2_what_is_rag/`](m1_2_what_is_rag/) | same question with and without retrieval | `ollama`, `chromadb` |
 | 1.3 — Python and Ollama | [`m1_3_python_and_ollama/`](m1_3_python_and_ollama/) | one function that asks a local model | `ollama` |
 | 1.4 — Your first retrieval | [`m1_4_first_retrieval/`](m1_4_first_retrieval/) | embeds five notes and finds the nearest | `ollama`, `chromadb` |
+| 2.1 — How a RAG system is built | [`m2_1_rag_architecture/`](m2_1_rag_architecture/) | prints what every step produces, and how long it takes | `ollama`, `chromadb` |
+| 2.2 — How chunks are made | [`m2_2_chunking/`](m2_2_chunking/) | cuts one document four ways and compares the answers | `ollama`, `chromadb` |
 
 More modules land as the videos publish.
 
