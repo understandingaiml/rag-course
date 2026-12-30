@@ -16,14 +16,54 @@ and you cannot tell the difference by reading it. You can tell by running it.
 
 ## Before you start
 
-Most modules need [Ollama](https://ollama.com) running locally:
+| you need | why | check it |
+|---|---|---|
+| Python 3.9 or newer | runs the scripts | `python3 --version` |
+| [Ollama](https://ollama.com/download), installed and running | runs the AI models on your computer | `ollama list` |
+| About 11 GB of free disk space | two models and the Python packages | |
+| Internet, for the setup only | the scripts run offline afterwards | |
+
+No API key and no paid account. Mac, Windows and Linux can all run Ollama. The
+output in the videos comes from a Mac with 24 GB of memory.
+
+### Set up once
 
 ```bash
-ollama serve
+git clone https://github.com/understandingaiml/rag-course.git
+cd rag-course
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ollama pull qwen3:14b
+ollama pull nomic-embed-text
 ```
 
-Nothing here needs a paid API key. The whole course runs on your own hardware.
+On Windows, use `python` instead of `python3`, and `.venv\Scripts\activate`
+instead of the `source` line. No git? Use the green **Code** button on this
+page, then **Download ZIP**.
+
+### 16 GB of memory or less?
+
+`qwen3:14b` is a 9.3 GB download and may be slow or fail to load. Pull a smaller
+one, such as `ollama pull qwen3:4b`, and put its name in place of `qwen3:14b`
+near the top of each script. Its answers may differ from the video.
+
+### Run a lesson
+
+```bash
+cd m2_1_rag_architecture
+python trace.py
+```
+
+Every folder has its own README with the commands and an explanation.
+
+### If something goes wrong
+
+| message | fix |
+|---|---|
+| `No module named ollama` | turn the environment on again: `source .venv/bin/activate` |
+| `Failed to connect to Ollama` | open the Ollama app, or run `ollama serve` in another terminal |
+| `model ... not found` | run `ollama pull` with that model's name |
 
 ## Modules
 

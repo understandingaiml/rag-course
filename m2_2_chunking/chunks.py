@@ -9,6 +9,7 @@ chunks.py - four ways to cut a document, and what each one does to the answer.
 import sys
 from pathlib import Path
 
+CHAT, EMBED = "qwen3:14b", "nomic-embed-text"
 TEXT = (Path(__file__).parent / "handbook.md").read_text()
 QUESTION = "I bought shoes in the sale a week ago. Can I return them?"
 
@@ -52,7 +53,7 @@ def answer(chunks, k):
     import ollama
 
     def embed(texts, task):
-        return ollama.embed(model="nomic-embed-text",
+        return ollama.embed(model=EMBED,
                             input=[f"{task}: {t}" for t in texts]).embeddings
 
     client = chromadb.Client()
@@ -65,7 +66,7 @@ def answer(chunks, k):
                      n_results=k)["documents"][0]
     prompt = "Use only this context:\n\n" + "\n\n".join(found)
     prompt += f"\n\nQuestion: {QUESTION} Answer in one short sentence."
-    reply = ollama.chat(model="qwen3:14b", think=False, options={"temperature": 0},
+    reply = ollama.chat(model=CHAT, think=False, options={"temperature": 0},
                         messages=[{"role": "user", "content": prompt}])
     return reply.message.content.strip()
 

@@ -1,5 +1,7 @@
 # Module 2.2 - How chunks are made
 
+**First time here?** Do the [one-time setup](../README.md#before-you-start): Python, Ollama and two models.
+
 Four ways to cut a document, and what each does to the answer.
 
 ```bash

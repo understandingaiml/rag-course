@@ -1,5 +1,7 @@
 # Module 1.4 — Your first retrieval
 
+**First time here?** Do the [one-time setup](../README.md#before-you-start): Python, Ollama and two models.
+
 Five notes, one question, and the nearest meaning comes back first.
 
 ```bash

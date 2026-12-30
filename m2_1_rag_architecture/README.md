@@ -1,5 +1,7 @@
 # Module 2.1 - How a RAG system is built
 
+**First time here?** Do the [one-time setup](../README.md#before-you-start): Python, Ollama and two models.
+
 A normal RAG program shows only the final answer. When it is wrong, you cannot
 tell which step went wrong. `trace.py` runs the same RAG but prints what each
 step received, produced, and how long it took.

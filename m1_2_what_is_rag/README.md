@@ -1,5 +1,7 @@
 # Module 1.2 — What is RAG?
 
+**First time here?** Do the [one-time setup](../README.md#before-you-start): Python, Ollama and two models.
+
 The same model and the same question, with and without retrieval.
 
 ```bash

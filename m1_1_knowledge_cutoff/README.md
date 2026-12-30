@@ -1,5 +1,7 @@
 # Module 1.1 — What is a knowledge cutoff?
 
+**First time here?** Do the [one-time setup](../README.md#before-you-start): Python, Ollama and two models.
+
 `cutoff_probe.py` asks your local model three questions and compares its answers
 against today's date. It reports the gap in months.
 

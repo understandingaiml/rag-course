@@ -1,5 +1,7 @@
 # Module 1.3 — Python and Ollama
 
+**First time here?** Do the [one-time setup](../README.md#before-you-start): Python, Ollama and two models.
+
 One function that asks a local model, and proof that a line of context changes the answer.
 
 ```bash
