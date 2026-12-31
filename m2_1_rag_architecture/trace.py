@@ -34,10 +34,10 @@ def embed(texts, task):
     return ollama.embed(model=EMBED, input=[f"{task}: {t}" for t in texts]).embeddings
 
 
-def store(chunks, vectors):
+def store(chunks, vectors, name="handbook"):
     """Chunks and their vectors in, a searchable collection out."""
     db = chromadb.Client().create_collection(
-        "handbook", metadata={"hnsw:space": "cosine"})
+        name, metadata={"hnsw:space": "cosine"})
     db.add(ids=[str(i) for i in range(len(chunks))],
            documents=chunks, embeddings=vectors)
     return db
