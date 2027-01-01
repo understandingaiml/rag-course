@@ -2,13 +2,28 @@
 
 **First time here?** Do the [one-time setup](../README.md#before-you-start): Python, Ollama and two models.
 
-Four ways a RAG system goes wrong, and one question that finds the fault.
+A RAG system gave a wrong answer. Follow one fact through it, and the first
+"NO" names the guilty part.
+
+```bash
+python detective.py         # four wrong answers, four guilty parts
+python detective.py fixed   # the same questions, after each repair
+```
+
+| the fact is in... | if not, fix |
+|---|---|
+| the handbook | the document: write it down, and let the model say "I do not know" |
+| the index | build the index again after every edit |
+| the search result | bring back more pages (`k`), or improve the search |
+| the answer | the prompt first, then the model |
+
+The single cases, to solve before you read the code:
 
 ```bash
 python broken.py stale      # the document changed, the index did not
 python broken.py missing    # the answer is not in the document
-python broken.py case1      # solve it before you read the code
-python broken.py case2      # solve it before you read the code
+python broken.py case1
+python broken.py case2
 ```
 
 **Did it read the right chunk?**

@@ -76,7 +76,8 @@ Every folder has its own README with the commands and an explanation.
 | 2.1 — How a RAG system is built | [`m2_1_rag_architecture/`](m2_1_rag_architecture/) | prints what every step produces, then changes what RAG knows by swapping the store | `ollama`, `chromadb` |
 | 2.2 — How chunks are made | [`m2_2_chunking/`](m2_2_chunking/) | cuts one document four ways and compares the answers | `ollama`, `chromadb` |
 | 2.3 — Build it yourself | [`m2_3_build_it/`](m2_3_build_it/) | a whole RAG system with three gaps to fill, a checker, and cosine similarity by hand | `ollama`, `chromadb` |
-| 2.4 — Break it and fix it | [`m2_4_break_and_fix/`](m2_4_break_and_fix/) | four things that go wrong, two of them for you to solve | `ollama`, `chromadb` |
+| 2.4 — Break it and fix it | [`m2_4_break_and_fix/`](m2_4_break_and_fix/) | a detective script that follows one fact and names the part that lost it | `ollama`, `chromadb` |
+| 2.5 — Do you need a framework? | [`m2_5_framework/`](m2_5_framework/) | counts what each version installs, and helps you choose | everything in `requirements.txt` |
 | 2.6 — The same RAG in LangChain | [`m2_6_langchain/`](m2_6_langchain/) | the 2.3 system in LangChain, and the label it leaves out | the `langchain-*` packages in `requirements.txt` |
 
 More modules land as the videos publish.
