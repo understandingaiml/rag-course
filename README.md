@@ -75,7 +75,7 @@ Every folder has its own README with the commands and an explanation.
 | 1.4 — Your first retrieval | [`m1_4_first_retrieval/`](m1_4_first_retrieval/) | embeds five notes and finds the nearest | `ollama`, `chromadb` |
 | 2.1 — How a RAG system is built | [`m2_1_rag_architecture/`](m2_1_rag_architecture/) | prints what every step produces, then changes what RAG knows by swapping the store | `ollama`, `chromadb` |
 | 2.2 — How chunks are made | [`m2_2_chunking/`](m2_2_chunking/) | cuts one document four ways and compares the answers | `ollama`, `chromadb` |
-| 2.3 — Build it yourself | [`m2_3_build_it/`](m2_3_build_it/) | a whole RAG system with three gaps to fill, and a checker | `ollama`, `chromadb` |
+| 2.3 — Build it yourself | [`m2_3_build_it/`](m2_3_build_it/) | a whole RAG system with three gaps to fill, a checker, and cosine similarity by hand | `ollama`, `chromadb` |
 | 2.4 — Break it and fix it | [`m2_4_break_and_fix/`](m2_4_break_and_fix/) | four things that go wrong, two of them for you to solve | `ollama`, `chromadb` |
 | 2.6 — The same RAG in LangChain | [`m2_6_langchain/`](m2_6_langchain/) | the 2.3 system in LangChain, and the label it leaves out | the `langchain-*` packages in `requirements.txt` |
 

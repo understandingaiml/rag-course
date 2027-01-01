@@ -1,14 +1,15 @@
 """
-rag.py - a complete RAG system in one small file.
+rag.py - a complete RAG system in one small file. No vector database: the
+search is done by hand, so you can see every step.
 
     python rag.py "Is water damage covered?"
 
 Build it yourself first: open starter.py, fill the three gaps, run check.py.
 """
+import math
 import sys
 from pathlib import Path
 
-import chromadb
 import ollama
 
 CHAT, EMBED = "qwen3:14b", "nomic-embed-text"
@@ -20,22 +21,26 @@ def split(text):
 
 
 def embed(texts, task):
+    """Text in, numbers out. This model wants to know what each text is for."""
     labelled = [f"{task}: {t}" for t in texts]
     return ollama.embed(model=EMBED, input=labelled).embeddings
 
 
 def index(chunks):
-    db = chromadb.Client().get_or_create_collection(
-        "handbook", metadata={"hnsw:space": "cosine"})
-    db.upsert(ids=[str(i) for i in range(len(chunks))],
-              documents=chunks,
-              embeddings=embed(chunks, "search_document"))
-    return db
+    """Keep every chunk together with its own numbers."""
+    return list(zip(chunks, embed(chunks, "search_document")))
 
 
-def search(db, question, k=2):
-    vector = embed([question], "search_query")
-    return db.query(query_embeddings=vector, n_results=k)["documents"][0]
+def closeness(a, b):
+    """Cosine similarity: 1 means the same direction, 0 means nothing in common."""
+    dot = sum(x * y for x, y in zip(a, b))
+    return dot / (math.hypot(*a) * math.hypot(*b))
+
+
+def search(store, question, k=2):
+    q = embed([question], "search_query")[0]
+    ranked = sorted(store, key=lambda pair: closeness(q, pair[1]), reverse=True)
+    return [chunk for chunk, vector in ranked[:k]]
 
 
 def generate(question, found):
@@ -50,7 +55,6 @@ def generate(question, found):
 
 if __name__ == "__main__":
     question = sys.argv[1] if len(sys.argv) > 1 else "Is water damage covered?"
-    db = index(split(TEXT))
-    found = search(db, question)
+    found = search(index(split(TEXT)), question)
     print("answer:", generate(question, found))
     print("read  :", ", ".join(chunk.splitlines()[0] for chunk in found))

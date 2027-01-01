@@ -18,20 +18,13 @@ def gap1(rag):
 
 
 def gap2(rag):
-    labels = []
-    original = rag.embed
-    rag.embed = lambda texts, task: labels.append(task) or original(texts, task)
     try:
-        db = rag.index(rag.split(rag.TEXT))
-        labels.clear()
-        try:
-            found = rag.search(db, QUESTION)
-        except Exception:
-            assert labels, "call embed() with the question"
-            raise
-    finally:
-        rag.embed = original
-    assert labels[-1] == "search_query", "a question needs the label search_query"
+        score = rag.closeness([4, 3], [3, 4])
+    except TypeError:
+        raise AssertionError("dot should be one number") from None
+    assert round(score, 2) == 0.96, f"(4, 3) and (3, 4) should score 0.96, got {score:.2f}"
+    assert round(rag.closeness([4, 3], [0, 5]), 2) == 0.6, "(4, 3) and (0, 5) should score 0.60"
+    found = rag.search(rag.index(rag.split(rag.TEXT)), QUESTION)
     assert found[0].startswith("# Returns"), f"expected Returns first, got {found[0][:12]}"
 
 
